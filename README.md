@@ -1,4 +1,4 @@
-# SRIDHANT — The Portfolio (a game)
+# SRIDHANT — The Portfolio
 
 A scroll-driven 3D portfolio built as a synthwave game world: boot screen, HUD with XP bar,
 a phoenix companion, a quest log synced live from GitHub (each repo becomes a procedural planet),
