@@ -10,7 +10,7 @@ import Quests from './sections/Quests'
 import Arsenal from './sections/Arsenal'
 import { Credits, Party, Vault } from './sections/Endgame'
 import { useGithubRepos } from './hooks/useGithubRepos'
-import { activeSection, godMode, scrollProgress, store, unlock } from './lib/store'
+import { activeSection, godMode, scrollProgress, store, unlock, useSignal } from './lib/store'
 import { sfx } from './lib/sfx'
 
 const ACHIEVEMENTS = {
@@ -20,6 +20,23 @@ const ACHIEVEMENTS = {
   4: ['Vault Hunter', 'Reached the locked zone'],
   5: ['Portal Master', 'Reached multiplayer'],
   6: ['Speedrunner', 'Finished the whole game'],
+}
+
+/* Darkens the 3D world behind text-heavy levels; lighter where the scene is the star. */
+const SCRIM = [0.15, 0.62, 0.66, 0.55, 0.4, 0.35, 0.55]
+function Scrim() {
+  const section = useSignal(activeSection)
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-[5] transition-opacity duration-700"
+      style={{
+        opacity: SCRIM[section] ?? 0.5,
+        background:
+          'radial-gradient(ellipse 120% 90% at 50% 45%, rgba(5,1,15,0.55) 0%, rgba(5,1,15,0.85) 70%, rgba(5,1,15,0.95) 100%)',
+      }}
+    />
+  )
 }
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
@@ -134,6 +151,7 @@ export default function App() {
   return (
     <>
       <World />
+      {playing && <Scrim />}
       {phase === 'boot' && <BootScreen onStart={() => setPhase('play')} />}
       {playing && (
         <>

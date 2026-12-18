@@ -12,6 +12,7 @@ export default function HUD({ lenis }) {
 
   return (
     <>
+      <div aria-hidden className="hud-fade pointer-events-none fixed inset-x-0 top-0 z-40 h-24 sm:h-28" />
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -77,7 +78,7 @@ export default function HUD({ lenis }) {
       </motion.header>
 
       {/* minimap rail */}
-      <nav className="fixed top-1/2 left-4 z-40 hidden -translate-y-1/2 flex-col gap-4 lg:flex" aria-label="Zones">
+      <nav className="fixed top-1/2 left-3 z-40 hidden -translate-y-1/2 flex-col gap-4 xl:flex" aria-label="Zones">
         {ZONES.map((z, i) => (
           <button
             key={z.id}
@@ -95,8 +96,8 @@ export default function HUD({ lenis }) {
               }`}
             />
             <span
-              className={`font-pixel text-[0.5rem] whitespace-nowrap transition-all duration-300 ${
-                section === i ? 'text-ink opacity-100' : 'text-dim opacity-0 group-hover:opacity-100'
+              className={`font-pixel text-[0.58rem] whitespace-nowrap transition-all duration-300 ${
+                'pointer-events-none bg-void/95 px-2 py-1 text-ink opacity-0 shadow-[0_0_0_1px_#22e6ff55] group-hover:opacity-100 group-focus-visible:opacity-100'
               }`}
             >
               {z.name}
@@ -209,7 +210,7 @@ function Toasts() {
           >
             <div className="grid h-11 w-11 place-items-center bg-amber/20 text-2xl">🏆</div>
             <div>
-              <div className="font-pixel text-[0.5rem] text-amber">ACHIEVEMENT UNLOCKED</div>
+              <div className="font-pixel text-[0.58rem] text-amber">ACHIEVEMENT UNLOCKED</div>
               <div className="mt-1 font-display text-sm font-bold">{t.title}</div>
               {t.sub && <div className="text-xs text-dim">{t.sub}</div>}
             </div>

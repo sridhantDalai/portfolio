@@ -87,13 +87,13 @@ export function LevelTag({ level, zone, color = 'var(--color-cyan)' }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-      className="mb-5 flex items-center gap-3 font-pixel text-[0.6rem] tracking-widest sm:text-[0.7rem]"
+      className="legible mb-5 flex items-center gap-3 font-pixel text-[0.62rem] tracking-widest sm:text-[0.72rem]"
       style={{ color }}
     >
       <span className="inline-block h-2 w-2 animate-pulse" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
       <span>LEVEL {String(level).padStart(2, '0')}</span>
       <span className="h-px w-10 sm:w-16" style={{ background: color }} />
-      <span className="text-ink/80">{zone}</span>
+      <span className="text-ink">{zone}</span>
     </motion.div>
   )
 }
@@ -118,7 +118,7 @@ export function SectionTitle({ children, sub }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.25, duration: 0.7 }}
-          className="mt-4 max-w-xl text-dim text-base sm:text-lg"
+          className="legible mt-4 max-w-xl text-base text-ink/90 sm:text-lg"
         >
           {sub}
         </motion.p>

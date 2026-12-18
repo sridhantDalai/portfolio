@@ -39,7 +39,7 @@ function QuestGlyph({ repo }) {
   }, [repo.id])
   const gid = `g-${repo.id.replace(/\W/g, '')}`
   return (
-    <svg viewBox="0 0 320 150" className="block h-36 w-full" aria-hidden>
+    <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" className="block h-36 w-full" aria-hidden>
       <defs>
         <radialGradient id={`${gid}-p`} cx="35%" cy="30%">
           <stop offset="0%" stopColor="#fff" stopOpacity="0.9" />
@@ -139,11 +139,11 @@ function QuestCard({ repo, i }) {
         <div className="panel group flex h-full flex-col overflow-hidden [--c1:var(--rc)] [--notch:16px]">
           <div className="relative">
             <QuestGlyph repo={repo} />
-            <div className="absolute top-3 left-3 font-pixel text-[0.5rem] text-ink/80">
+            <div className="absolute top-3 left-3 bg-void/70 px-1.5 py-1 font-pixel text-[0.58rem] text-ink">
               QUEST #{String(repo.index + 1).padStart(2, '0')}
             </div>
             <div
-              className="absolute top-3 right-3 px-2 py-1 font-pixel text-[0.45rem]"
+              className="absolute top-3 right-3 px-2 py-1 font-pixel text-[0.58rem]"
               style={{ color: 'var(--rc)', background: 'color-mix(in srgb, var(--rc) 15%, transparent)', boxShadow: 'inset 0 0 0 1px var(--rc)' }}
             >
               {repo.rarity === 'RAID' ? 'GUILD RAID' : repo.rarity}
@@ -153,7 +153,7 @@ function QuestCard({ repo, i }) {
             <h3 className="font-display text-xl font-bold tracking-wide transition-colors group-hover:text-[var(--rc)]">
               {repo.title}
             </h3>
-            <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-dim">
+            <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/80">
               {repo.description || 'Classified quest — open the source to uncover the details.'}
             </p>
             <div className="mt-4 flex items-center justify-between font-mono text-[0.7rem] text-dim">
@@ -224,7 +224,7 @@ export default function Quests({ repos, status }) {
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 font-pixel text-[0.5rem]">
+        <div className="flex items-center gap-2 font-pixel text-[0.58rem]">
           <span
             className={`h-2 w-2 ${status === 'offline' ? 'bg-amber' : 'animate-pulse bg-lime shadow-[0_0_8px_#b6ff3b]'}`}
           />

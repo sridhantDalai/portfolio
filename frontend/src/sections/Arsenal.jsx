@@ -36,7 +36,7 @@ export default function Arsenal({ repos }) {
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="panel p-5 sm:p-7 [--c1:#b6ff3b]">
-          <div className="mb-4 flex justify-between font-pixel text-[0.5rem] text-dim">
+          <div className="mb-4 flex justify-between font-pixel text-[0.58rem] text-dim">
             <span>BACKPACK</span>
             <span>{langs.length}/{slots.length} SLOTS</span>
           </div>
@@ -68,8 +68,8 @@ export default function Arsenal({ repos }) {
                   <span className="font-display text-2xl font-black sm:text-3xl" style={{ color: a, textShadow: `0 0 16px ${a}` }}>
                     {ICONS[lang] || lang.slice(0, 2).toUpperCase()}
                   </span>
-                  <span className="absolute right-1.5 bottom-1 font-pixel text-[0.5rem] text-ink">×{count}</span>
-                  <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-void px-2 py-1 font-pixel text-[0.45rem] opacity-0 shadow-[0_0_0_1px_#22e6ff] transition-opacity group-hover:opacity-100">
+                  <span className="absolute right-1.5 bottom-1 font-pixel text-[0.58rem] text-ink">×{count}</span>
+                  <span className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-void px-2 py-1 font-pixel text-[0.58rem] opacity-0 shadow-[0_0_0_1px_#22e6ff] transition-opacity group-hover:opacity-100">
                     {lang}
                   </span>
                 </motion.button>
@@ -79,7 +79,7 @@ export default function Arsenal({ repos }) {
         </div>
 
         <div className="panel p-5 sm:p-7">
-          <div className="mb-5 font-pixel text-[0.5rem] text-dim">MASTERY · BY QUESTS</div>
+          <div className="mb-5 font-pixel text-[0.58rem] text-dim">MASTERY · BY QUESTS</div>
           <ul className="space-y-4">
             {langs.map(([lang, count], i) => {
               const [a, b] = langColors(lang === 'Other' ? null : lang)
@@ -104,7 +104,7 @@ export default function Arsenal({ repos }) {
             })}
           </ul>
           <div className="mt-7 border-t border-white/10 pt-5">
-            <div className="mb-3 font-pixel text-[0.5rem] text-dim">EQUIPPED PERKS</div>
+            <div className="mb-3 font-pixel text-[0.58rem] text-dim">EQUIPPED PERKS</div>
             <div className="flex flex-wrap gap-2">
               {profile.interests.map((p) => (
                 <span key={p.name} className="border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: p.color, color: p.color }}>

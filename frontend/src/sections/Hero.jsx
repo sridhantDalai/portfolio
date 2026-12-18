@@ -44,14 +44,14 @@ export default function Hero({ repos, lenis }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.3 }}
-        className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
+        className="legible mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
       >
         <Scramble
           text={`< ${profile.tagline} />`}
           className="font-mono text-lg text-pink neon-pink sm:text-2xl"
           delay={1300}
         />
-        <span className="font-mono text-sm text-dim sm:text-base">
+        <span className="font-mono text-sm text-ink/90 sm:text-base">
           web · blockchain · data science
         </span>
       </motion.div>
@@ -75,7 +75,7 @@ export default function Hero({ repos, lenis }) {
             ['HQ', 'MUMBAI'],
           ].map(([k, v]) => (
             <div key={k} className="panel px-4 py-3 [--notch:10px] sm:px-5">
-              <dt className="font-pixel text-[0.45rem] text-dim sm:text-[0.5rem]">{k}</dt>
+              <dt className="font-pixel text-[0.58rem] text-dim sm:text-[0.58rem]">{k}</dt>
               <dd className="mt-2 font-display text-lg font-bold text-ink sm:text-2xl">{v}</dd>
             </div>
           ))}
@@ -87,7 +87,7 @@ export default function Hero({ repos, lenis }) {
         animate={{ opacity: 1 }}
         transition={{ delay: 2.2 }}
         onClick={() => goTo('player', lenis)}
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-pixel text-[0.5rem] text-dim sm:flex"
+        className="legible absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-pixel text-[0.58rem] text-ink/80 sm:flex"
       >
         SCROLL TO FLY
         <span className="float-y block h-8 w-5 rounded-full border border-dim/60 p-1">

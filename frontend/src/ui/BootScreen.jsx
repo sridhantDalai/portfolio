@@ -81,7 +81,7 @@ export default function BootScreen({ onStart }) {
               </span>
             </motion.h1>
             <p className="mt-3 text-center font-pixel text-[0.6rem] tracking-[0.35em] text-pink neon-pink sm:text-xs">
-              THE PORTFOLIO · A GAME
+              PORTFOLIO
             </p>
 
             <div className="mx-auto mt-10 max-w-md">

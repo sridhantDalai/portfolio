@@ -10,8 +10,8 @@
   --color-pink: #ff2bd6;
   --color-lime: #b6ff3b;
   --color-amber: #ffd23d;
-  --color-ink: #e9e6ff;
-  --color-dim: #9a93c4;
+  --color-ink: #f4f2ff;
+  --color-dim: #c3bde6;
 }
 
 :root {
@@ -44,10 +44,10 @@ body.locked { overflow: hidden; }
   --notch: 18px;
   position: relative;
   background:
-    linear-gradient(135deg, rgba(34, 230, 255, 0.08), rgba(255, 43, 214, 0.06) 60%, rgba(10, 4, 24, 0.3)),
-    rgba(8, 3, 22, 0.62);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    linear-gradient(135deg, rgba(34, 230, 255, 0.07), rgba(255, 43, 214, 0.05) 60%, rgba(10, 4, 24, 0.2)),
+    rgba(9, 4, 26, 0.86);
+  backdrop-filter: blur(22px) saturate(1.1) brightness(0.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1) brightness(0.7);
   clip-path: polygon(
     var(--notch) 0, 100% 0, 100% calc(100% - var(--notch)),
     calc(100% - var(--notch)) 100%, 0 100%, 0 var(--notch)
@@ -153,4 +153,10 @@ body.locked { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Text that sits directly on the 3D world gets a dark halo so it never fights the scene. */
+.legible { text-shadow: 0 1px 2px rgba(3, 0, 10, 0.95), 0 0 14px rgba(5, 1, 15, 0.95), 0 0 34px rgba(5, 1, 15, 0.8); }
+.hud-fade {
+  background: linear-gradient(to bottom, rgba(5, 1, 15, 0.95) 0%, rgba(5, 1, 15, 0.75) 55%, transparent 100%);
 }

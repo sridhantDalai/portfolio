@@ -81,7 +81,7 @@ export function Party() {
           <LevelTag level={5} zone="MULTIPLAYER" color="#22e6ff" />
         </div>
         <SectionTitle>JOIN MY PARTY</SectionTitle>
-        <p className="mx-auto -mt-4 max-w-lg text-dim">
+        <p className="legible mx-auto -mt-4 max-w-lg text-ink/90">
           Four portals, one player on the other side. Step through any of them — collabs, ideas, or just a hello.
         </p>
       </div>
@@ -119,7 +119,7 @@ export function Party() {
               >
                 {s.glyph}
               </span>
-              <span className="font-pixel text-[0.5rem] text-dim transition-colors group-hover:text-ink">ENTER ▶</span>
+              <span className="font-pixel text-[0.58rem] text-dim transition-colors group-hover:text-ink">ENTER ▶</span>
             </div>
             <div className="mt-4 font-display text-lg font-bold">{s.name}</div>
             <div className="mt-1 truncate font-mono text-[0.7rem] text-dim">{s.handle}</div>
@@ -141,7 +141,8 @@ export function Credits({ lenis }) {
   ]
   return (
     <section id="credits" data-section className="relative flex min-h-[100svh] flex-col items-center justify-center px-5 py-28 text-center">
-      <Scramble text="THANKS FOR PLAYING" as="h2" className="font-display text-[clamp(2rem,8vw,6rem)] leading-none font-black chrome-text" />
+      <div className="panel flex w-full max-w-xl flex-col items-center px-6 py-12 sm:px-10">
+      <Scramble text="THANKS FOR PLAYING" as="h2" className="font-display text-[clamp(1.8rem,5.5vw,3.4rem)] leading-none font-black chrome-text" />
       <div className="mt-12 space-y-6">
         {roll.map(([k, v], i) => (
           <motion.div
@@ -151,7 +152,7 @@ export function Credits({ lenis }) {
             viewport={{ once: true }}
             transition={{ delay: 0.2 + i * 0.12 }}
           >
-            <div className="font-pixel text-[0.5rem] text-pink">{k}</div>
+            <div className="font-pixel text-[0.58rem] text-[#ff8be8]">{k}</div>
             <div className="mt-2 font-display text-lg font-bold sm:text-xl">{v}</div>
           </motion.div>
         ))}
@@ -162,7 +163,8 @@ export function Credits({ lenis }) {
         </div>
         <GameButton onClick={() => goTo('start', lenis)}>↺ BACK TO SPAWN</GameButton>
       </div>
-      <p className="absolute bottom-6 font-mono text-[0.7rem] text-dim/70">
+      </div>
+      <p className="legible absolute bottom-6 font-mono text-[0.72rem] text-dim">
         © {new Date().getFullYear()} Sridhant Dalai · crafted in 3D
       </p>
     </section>

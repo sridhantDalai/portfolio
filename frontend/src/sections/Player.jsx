@@ -20,7 +20,7 @@ export default function Player({ repos }) {
         <motion.div variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
           <Tilt max={14}>
             <div className="panel scanlines overflow-hidden p-5 [--c1:#b6ff3b]">
-              <div className="flex items-center justify-between font-pixel text-[0.5rem] text-lime">
+              <div className="flex items-center justify-between font-pixel text-[0.58rem] text-lime">
                 <span>P1 · SELECTED</span>
                 <span className="blink">●REC</span>
               </div>
@@ -47,7 +47,7 @@ export default function Player({ repos }) {
                     key={t.k}
                     className={`border border-white/10 bg-white/[0.03] px-3 py-2 ${i === profile.traits.length - 1 && profile.traits.length % 2 ? 'col-span-2' : ''}`}
                   >
-                    <dt className="font-pixel text-[0.45rem] text-dim">{t.k}</dt>
+                    <dt className="font-pixel text-[0.58rem] text-dim">{t.k}</dt>
                     <dd className="mt-1 text-sm font-semibold">{t.v}</dd>
                   </div>
                 ))}
@@ -70,7 +70,7 @@ export default function Player({ repos }) {
               ['LANGUAGES', langs, '#b6ff3b'],
             ].map(([k, v, c]) => (
               <div key={k} className="panel px-4 py-5 [--notch:12px]" style={{ '--c1': c }}>
-                <div className="font-pixel text-[0.45rem] text-dim">{k}</div>
+                <div className="font-pixel text-[0.58rem] text-dim">{k}</div>
                 <div className="mt-2 font-display text-3xl font-black sm:text-4xl" style={{ color: c, textShadow: `0 0 20px ${c}88` }}>
                   <Counter to={v} />
                 </div>
@@ -96,7 +96,7 @@ export default function Player({ repos }) {
                       style={{ background: it.color, boxShadow: `0 0 10px ${it.color}` }}
                     />
                   </div>
-                  <div className="mt-2 font-pixel text-[0.45rem] text-dim">SKILL UNLOCKED</div>
+                  <div className="mt-2 font-pixel text-[0.58rem] text-dim">SKILL UNLOCKED</div>
                 </div>
               ))}
             </div>
